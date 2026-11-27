@@ -1,8 +1,6 @@
 name: Mirror live site from Lovable (one-time)
 on:
   workflow_dispatch:
-  push:
-    paths: [".github/workflows/mirror.yml", "tools/mirror.sh"]
 permissions:
   contents: write
 jobs:

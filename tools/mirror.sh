@@ -2,7 +2,7 @@
 # One-time mirror of the live Lovable build of gottaguyandgirl.com into this repo.
 # Re-run 2026-11-27: capture the published redesign.
 set -euo pipefail
-SRC="https://gottaguyandgirl.com"
+SRC="https://gottaguyandgirl.lovable.app"  # Lovable host; the real domain now points at GitHub Pages
 OUT="site"
 rm -rf "$OUT"; mkdir -p "$OUT/assets"
 UA="Mozilla/5.0 (site-migration)"
