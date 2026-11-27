@@ -16,3 +16,4 @@ for p in $(cd docs && find . -name index.html | sed -E 's#^\.##; s#index.html$##
 done
 echo "== assets"
 for a in $(cd docs && ls assets); do echo "$a $(curl -s -o /tmp/a -w '%{http_code}' "https://www.$D/assets/$a" || curl -s -o /tmp/a -w '%{http_code}' "http://www.$D/assets/$a") $(cmp -s /tmp/a docs/assets/$a && echo same || echo DIFF)"; done
+# rerun 23:31Z
