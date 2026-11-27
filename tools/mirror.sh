@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # One-time mirror of the live Lovable build of gottaguyandgirl.com into this repo.
+# Re-run 2026-11-27: capture the published redesign.
 set -euo pipefail
 SRC="https://gottaguyandgirl.com"
 OUT="site"
