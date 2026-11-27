@@ -2,6 +2,7 @@
 # Checks DNS and every page of the live site after the move to GitHub Pages.
 D="${1:-gottaguyandgirl.com}"
 echo "== DNS"; for h in "$D" "www.$D"; do echo "-- $h A:"; dig +short "$h" A; echo "-- $h CNAME:"; dig +short "$h" CNAME; done
+for t in CAA AAAA TXT; do echo "-- $t $D:"; dig +short "$D" $t; done; echo "-- auth NS answer for www:"; dig +short www.$D A @lorna.ns.cloudflare.com
 echo "== redirects"
 for u in "http://$D/" "https://$D/" "http://www.$D/"; do echo "$u -> $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$u")"; done
 echo "== https cert"; echo | openssl s_client -connect "www.$D:443" -servername "www.$D" 2>/dev/null | openssl x509 -noout -subject -issuer -dates 2>&1 | head -4
